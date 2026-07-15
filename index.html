@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StableForge — Perpetual-License Phoneme Sync Tool for Animators & Indie Devs</title>
+<meta name="description" content="A lightweight, browser-based audio utility that batch-generates phoneme-sync jaw and mouth keyframes from any audio file. One-time purchase. No subscription. Yours forever.">
+<meta property="og:title" content="StableForge — Phoneme Sync, Perpetual License">
+<meta property="og:description" content="Generate and batch-process phoneme-sync mouth animation keyframes from audio. A one-time-purchase tool for indie game devs and animators tired of SaaS pricing.">
+<meta property="og:image" content="https://klerno.gumroad.com/og/stableforge.png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="StableForge — Phoneme Sync, Perpetual License">
+<meta name="twitter:description" content="Batch-generate jaw and mouth animation keyframes from audio. One-time purchase, no subscription.">
+<meta name="twitter:image" content="https://klerno.gumroad.com/og/stableforge.png">
+<link rel="canonical" href="https://klerno.gumroad.com">
+<style>
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    color:#15171c;
+    background:#fbfbf9;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:600px;margin:0 auto;padding:0 24px}
+
+  /* HERO */
+  .hero{
+    padding:72px 0 56px;
+    text-align:center;
+    background:#fbfbf9;
+  }
+  .badge{
+    display:inline-block;
+    font-size:12px;
+    font-weight:600;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:#b8430f;
+    background:#fde8d8;
+    padding:6px 14px;
+    border-radius:999px;
+    margin-bottom:24px;
+  }
+  .hero h1{
+    font-size:38px;
+    line-height:1.12;
+    letter-spacing:-0.025em;
+    font-weight:800;
+    margin-bottom:20px;
+  }
+  .hero h1 em{
+    font-style:normal;
+    color:#c2410c;
+  }
+  .hero p.lead{
+    font-size:18px;
+    color:#4a4f57;
+    margin-bottom:36px;
+    max-width:480px;
+    margin-left:auto;
+    margin-right:auto;
+  }
+
+  /* CTA */
+  .cta{
+    display:inline-block;
+    background:#c2410c;
+    color:#fff;
+    font-size:17px;
+    font-weight:600;
+    padding:18px 48px;
+    border-radius:16px;
+    text-decoration:none;
+    letter-spacing:-0.01em;
+    box-shadow:0 8px 24px rgba(194,65,12,0.28);
+    transition:transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .cta:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(194,65,12,0.38)}
+  .cta:active{transform:translateY(0)}
+  .cta-note{
+    margin-top:16px;
+    font-size:13px;
+    color:#7a8088;
+  }
+
+  /* waveform decoration */
+  .wave{
+    display:flex;
+    justify-content:center;
+    align-items:flex-end;
+    gap:4px;
+    height:48px;
+    margin:40px auto 0;
+    max-width:280px;
+  }
+  .wave span{
+    display:block;
+    width:5px;
+    background:#c2410c;
+    border-radius:2px;
+    opacity:0.85;
+    animation:pulse 1.8s ease-in-out infinite;
+  }
+  @keyframes pulse{
+    0%,100%{transform:scaleY(0.35)}
+    50%{transform:scaleY(1)}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .wave span{animation:none;transform:scaleY(0.6)}
+  }
+
+  /* SECTIONS */
+  section{padding:64px 0}
+  section.alt{background:#f3f1ea}
+  .sec-head{
+    font-size:13px;
+    font-weight:700;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:#c2410c;
+    margin-bottom:16px;
+  }
+  h2{
+    font-size:26px;
+    line-height:1.2;
+    letter-spacing:-0.02em;
+    font-weight:700;
+    margin-bottom:28px;
+  }
+
+  /* Feature list */
+  ul.features{list-style:none;}
+  ul.features li{
+    padding:18px 0 18px 52px;
+    border-bottom:1px solid #e6e3da;
+    position:relative;
+    font-size:16px;
+    color:#2c3138;
+  }
+  ul.features li:last-child{border-bottom:none}
+  ul.features li::before{
+    content:"";
+    position:absolute;
+    left:0;top:20px;
+    width:32px;height:32px;
+    background:#fde8d8;
+    border-radius:8px;
+  }
+  ul.features li strong{color:#15171c;font-weight:600}
+  ul.features li .ico{
+    position:absolute;
+    left:8px;top:26px;
+    width:16px;height:16px;
+    color:#c2410c;
+  }
+
+  /* Steps */
+  .step{
+    padding:20px 0;
+    border-bottom:1px solid #e6e3da;
+    display:flex;
+    gap:18px;
+    align-items:flex-start;
+  }
+  .step:last-child{border-bottom:none}
+  .step .num{
+    flex-shrink:0;
+    width:34px;height:34px;
+    border-radius:50%;
+    background:#15171c;
+    color:#fbfbf9;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:700;
+    font-size:14px;
+  }
+  .step .body{flex:1}
+  .step .body strong{display:block;font-size:16px;margin-bottom:4px;color:#15171c}
+  .step .body span{font-size:14px;color:#5a6068}
+
+  /* Pricing strip */
+  .price-strip{
+    background:#15171c;
+    color:#fbfbf9;
+    padding:48px 0;
+    text-align:center;
+  }
+  .price-strip .label{
+    font-size:12px;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:#a8acb3;
+    margin-bottom:12px;
+  }
+  .price-strip .amount{
+    font-size:42px;
+    font-weight:800;
+    letter-spacing:-0.02em;
+    margin-bottom:8px;
+  }
+  .price-strip .amount small{
+    font-size:16px;
+    font-weight:500;
+    color:#a8acb3;
+    letter-spacing:0;
+  }
+  .price-strip .sub{
+    font-size:14px;
+    color:#a8acb3;
+    margin-bottom:28px;
+  }
+  .price-strip .cta{background:#fbfbf9;color:#15171c;box-shadow:none}
+  .price-strip .cta:hover{background:#fff;box-shadow:0 8px 24px rgba(0,0,0,0.3)}
+
+  /* Footer */
+  footer{
+    padding:40px 0 56px;
+    text-align:center;
+    font-size:13px;
+    color:#7a8088;
+    background:#fbfbf9;
+  }
+  footer a{color:#c2410c;text-decoration:none;font-weight:500}
+  footer a:hover{text-decoration:underline}
+  footer .legal{margin-top:12px;font-size:12px;color:#9aa0a8}
+
+  @media (max-width:480px){
+    .hero{padding:56px 0 40px}
+    .hero h1{font-size:32px}
+    .hero p.lead{font-size:16px}
+    .cta{font-size:16px;padding:16px 36px}
+    section{padding:48px 0}
+    h2{font-size:22px}
+    .price-strip .amount{font-size:36px}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="badge">Perpetual License · No Subscription</span>
+    <h1>Phoneme-synced <em>mouth keyframes</em>, generated from audio. Once.</h1>
+    <p class="lead">StableForge is a lightweight browser tool that batch-processes your voice lines into jaw and mouth animation data — for indie game devs and animators who refuse to rent their pipeline.</p>
+    <a href="https://klerno.gumroad.com" class="cta">Buy StableForge</a>
+    <div class="cta-note">One-time payment · License key emailed instantly</div>
+    <div class="wave" aria-hidden="true">
+      <span style="height:40%;animation-delay:0s"></span>
+      <span style="height:70%;animation-delay:0.1s"></span>
+      <span style="height:55%;animation-delay:0.2s"></span>
+      <span style="height:90%;animation-delay:0.3s"></span>
+      <span style="height:45%;animation-delay:0.4s"></span>
+      <span style="height:80%;animation-delay:0.5s"></span>
+      <span style="height:60%;animation-delay:0.6s"></span>
+      <span style="height:95%;animation-delay:0.7s"></span>
+      <span style="height:50%;animation-delay:0.8s"></span>
+      <span style="height:75%;animation-delay:0.9s"></span>
+      <span style="height:35%;animation-delay:1s"></span>
+      <span style="height:65%;animation-delay:1.1s"></span>
+      <span style="height:85%;animation-delay:1.2s"></span>
+      <span style="height:40%;animation-delay:1.3s"></span>
+    </div>
+  </div>
+</header>
+
+<section id="features">
+  <div class="wrap">
+    <div class="sec-head">What it does</div>
+    <h2>Built for the boring part of dialogue animation.</h2>
+    <ul class="features">
+      <li>
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="
